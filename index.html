@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Домашний хлеб — выпечка с душой</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+        /* ===== БАЗА ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fcf7f2;
+            color: #2d2a24;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== ХЕДЕР ===== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(252, 247, 242, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 2px solid rgba(210, 180, 140, 0.2);
+            padding: 14px 0;
+        }
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 26px;
+            font-weight: 900;
+            color: #8b5a3c;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+        .logo span {
+            font-weight: 300;
+            color: #b8956e;
+        }
+        nav {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+        nav a {
+            color: #5a4a3a;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: 0.25s;
+            position: relative;
+        }
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #8b5a3c;
+            transition: 0.3s;
+        }
+        nav a:hover {
+            color: #8b5a3c;
+        }
+        nav a:hover::after {
+            width: 100%;
+        }
+        .burger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px;
+        }
+        .burger span {
+            width: 26px;
+            height: 2px;
+            background: #2d2a24;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        /* ===== ГЕРОЙ ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+            background: linear-gradient(145deg, #fcf7f2 0%, #f5ede6 100%);
+        }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .hero-text h1 {
+            font-size: clamp(38px, 5.5vw, 62px);
+            font-weight: 900;
+            line-height: 1.1;
+            color: #2d2a24;
+            margin-bottom: 16px;
+        }
+        .hero-text h1 .highlight {
+            color: #8b5a3c;
+        }
+        .hero-text p {
+            font-size: 18px;
+            color: #5a4a3a;
+            max-width: 480px;
+            margin-bottom: 32px;
+            line-height: 1.8;
+        }
+        .btn {
+            display: inline-block;
+            padding: 14px 36px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 16px;
+            text-decoration: none;
+            transition: 0.3s;
+            cursor: pointer;
+            border: none;
+            font-family: 'Inter', sans-serif;
+        }
+        .btn-primary {
+            background: #8b5a3c;
+            color: #fff;
+            box-shadow: 0 8px 30px rgba(139, 90, 60, 0.25);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(139, 90, 60, 0.35);
+        }
+        .hero-image img {
+            width: 100%;
+            max-width: 540px;
+            border-radius: 28px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.12);
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            background: #e8ddd0;
+        }
+
+        /* ===== СЕКЦИИ ===== */
+        section {
+            padding: 80px 0;
+        }
+        .section-title {
+            font-size: clamp(30px, 3.8vw, 44px);
+            font-weight: 800;
+            text-align: center;
+            color: #2d2a24;
+            margin-bottom: 12px;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: #7a6a5a;
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto 48px;
+        }
+        .badge-fake {
+            display: inline-block;
+            background: #8b5a3c20;
+            color: #8b5a3c;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 4px 16px;
+            border-radius: 30px;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+        .fake-notice {
+            background: #f0e8e0;
+            border-left: 4px solid #8b5a3c;
+            padding: 12px 20px;
+            border-radius: 8px;
+            color: #4a3a2a;
+            font-size: 15px;
+            margin-bottom: 32px;
+            text-align: center;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ===== О НАС ===== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .about-image img {
+            width: 100%;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            background: #e8ddd0;
+        }
+        .about-text p {
+            color: #4a3a2a;
+            font-size: 17px;
+            line-height: 1.9;
+            margin-bottom: 16px;
+        }
+        .about-text .highlight-text {
+            color: #8b5a3c;
+            font-weight: 600;
+        }
+
+        /* ===== МЕНЮ ===== */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 28px;
+        }
+        .menu-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 24px 20px 28px;
+            text-align: center;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(210, 180, 140, 0.15);
+            transition: 0.3s;
+        }
+        .menu-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.06);
+        }
+        .menu-card img {
+            width: 100%;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            border-radius: 16px;
+            margin-bottom: 14px;
+            background: #e8ddd0;
+        }
+        .menu-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2d2a24;
+        }
+        .menu-card .price {
+            color: #8b5a3c;
+            font-weight: 700;
+            font-size: 18px;
+            margin: 4px 0 8px;
+        }
+        .menu-card p {
+            color: #7a6a5a;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* ===== ПОЧЕМУ МЫ ===== */
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+        }
+        .reason-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 32px 24px;
+            text-align: center;
+            border: 1px solid rgba(210, 180, 140, 0.12);
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.02);
+        }
+        .reason-card .icon {
+            font-size: 44px;
+            display: block;
+            margin-bottom: 12px;
+        }
+        .reason-card h4 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2d2a24;
+        }
+        .reason-card p {
+            color: #7a6a5a;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-top: 4px;
+        }
+
+        /* ===== ГРАФИК ===== */
+        .schedule-box {
+            background: #fff;
+            border-radius: 20px;
+            padding: 32px 28px;
+            max-width: 500px;
+            margin: 0 auto;
+            border: 1px solid rgba(210, 180, 140, 0.15);
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.03);
+        }
+        .schedule-box .day {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(210, 180, 140, 0.12);
+            font-size: 16px;
+        }
+        .schedule-box .day:last-child {
+            border-bottom: none;
+        }
+        .schedule-box .day .time {
+            color: #8b5a3c;
+            font-weight: 600;
+        }
+        .schedule-box .note {
+            text-align: center;
+            color: #7a6a5a;
+            font-size: 14px;
+            margin-top: 16px;
+            font-style: italic;
+        }
+
+        /* ===== КОНТАКТЫ ===== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+        .contact-info h3 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2d2a24;
+            margin-bottom: 12px;
+        }
+        .contact-info p {
+            color: #5a4a3a;
+            font-size: 16px;
+            line-height: 1.9;
+            margin-bottom: 24px;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
+            color: #3a2a1a;
+            font-size: 15px;
+        }
+        .contact-item .icon {
+            font-size: 20px;
+            width: 36px;
+            text-align: center;
+        }
+        .contact-form {
+            background: #fff;
+            border-radius: 20px;
+            padding: 32px 28px;
+            border: 1px solid rgba(210, 180, 140, 0.15);
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.03);
+        }
+        .contact-form label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #2d2a24;
+            margin-bottom: 6px;
+        }
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(210, 180, 140, 0.25);
+            background: #fcf7f2;
+            color: #2d2a24;
+            font-size: 15px;
+            font-family: 'Inter', sans-serif;
+            transition: 0.25s;
+            margin-bottom: 18px;
+        }
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: #8b5a3c;
+            background: #fff;
+        }
+        .contact-form textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        .contact-form .btn {
+            width: 100%;
+            text-align: center;
+        }
+
+        /* ===== ФУТЕР ===== */
+        footer {
+            border-top: 2px solid rgba(210, 180, 140, 0.15);
+            padding: 40px 0;
+            text-align: center;
+            color: #7a6a5a;
+            font-size: 14px;
+            background: #fcf7f2;
+        }
+        footer a {
+            color: #8b5a3c;
+            text-decoration: none;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+        .footer-socials {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 16px;
+        }
+        .footer-socials a {
+            font-size: 20px;
+            transition: 0.25s;
+        }
+        .footer-socials a:hover {
+            transform: scale(1.1);
+        }
+
+        /* ===== АДАПТИВ ===== */
+        @media (max-width: 900px) {
+            .hero-grid,
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .hero-text p {
+                max-width: 100%;
+            }
+            .hero-image img {
+                max-width: 100%;
+            }
+        }
+        @media (max-width: 700px) {
+            nav {
+                display: none;
+                flex-direction: column;
+                background: #fcf7f2;
+                position: absolute;
+                top: 68px;
+                left: 0;
+                right: 0;
+                padding: 24px 20px;
+                gap: 18px;
+                border-bottom: 2px solid rgba(210, 180, 140, 0.15);
+            }
+            nav.open {
+                display: flex;
+            }
+            .burger {
+                display: flex;
+            }
+            .hero {
+                padding-top: 100px;
+                min-height: auto;
+                padding-bottom: 60px;
+            }
+            section {
+                padding: 60px 0;
+            }
+            .menu-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        @media (max-width: 480px) {
+            .hero-text h1 {
+                font-size: 30px;
+            }
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            .reasons-grid {
+                grid-template-columns: 1fr;
+            }
+            .contact-grid {
+                gap: 30px;
+            }
+            .schedule-box {
+                padding: 20px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== ХЕДЕР ===== -->
+    <header>
+        <div class="container header-inner">
+            <a href="#" class="logo">Домашний <span>хлеб</span></a>
+            <nav id="nav">
+                <a href="#about">О нас</a>
+                <a href="#menu">Меню</a>
+                <a href="#schedule">График</a>
+                <a href="#contact">Контакты</a>
+            </nav>
+            <button class="burger" id="burger" aria-label="Меню">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ===== ГЕРОЙ ===== -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <span class="badge-fake">🍞 Вымышленная пекарня</span>
+                <h1>Выпечка с <span class="highlight">душой</span> и теплом</h1>
+                <p>«Домашний хлеб» — это уютная пекарня, где каждый багет, круассан и пирожок готовятся по старинным рецептам с любовью.</p>
+                <a href="#about" class="btn btn-primary">Узнать больше</a>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800&h=600&fit=crop" alt="Свежая выпечка" />
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== О НАС ===== -->
+    <section id="about">
+        <div class="container">
+            <div class="fake-notice">
+                ⚠️ Вся информация на этом сайте является <strong>вымышленной</strong>. Компания «Домашний хлеб» не существует в реальности. Сайт создан в демонстрационных целях.
+            </div>
+
+            <h2 class="section-title">О нас</h2>
+            <p class="section-subtitle">Традиции, качество и любовь к своему делу</p>
+
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=800&h=600&fit=crop" alt="Пекарня" />
+                </div>
+                <div class="about-text">
+                    <p>
+                        <span class="highlight-text">«Домашний хлеб»</span> — это вымышленная пекарня, созданная в 2020 году группой энтузиастов, которые хотели вернуть людям вкус <span class="highlight-text">настоящего домашнего хлеба</span>.
+                    </p>
+                    <p>
+                        Мы печём только из натуральных ингредиентов: мука высшего сорта, деревенское масло, живая закваска и никаких консервантов. Каждое утро в нашей пекарне пахнет свежим хлебом и корицей.
+                    </p>
+                    <p>
+                        Наша миссия — <span class="highlight-text">дарить тепло и радость</span> через простые, но такие важные вещи, как свежая выпечка.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== МЕНЮ ===== -->
+    <section id="menu" style="background: rgba(210, 180, 140, 0.06);">
+        <div class="container">
+            <h2 class="section-title">Наше меню</h2>
+            <p class="section-subtitle">То, что мы печём с любовью каждый день</p>
+
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <img src="https://images.unsplash.com/photo-1549931319-a545dcf3bc7c?w=400&h=400&fit=crop" alt="Хлеб" />
+                    <h3>Домашний хлеб</h3>
+                    <div class="price">180 ₽</div>
+                    <p>Пшеничный хлеб на живой закваске</p>
+                </div>
+                <div class="menu-card">
+                    <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=400&h=400&fit=crop" alt="Круассан" />
+                    <h3>Круассан</h3>
+                    <div class="price">120 ₽</div>
+                    <p>Сливочный, слоёный, тает во рту</p>
+                </div>
+                <div class="menu-card">
+                    <img src="https://images.unsplash.com/photo-1608198093002-ad4e005484ec?w=400&h=400&fit=crop" alt="Пирожок" />
+                    <h3>Пирожок с яблоком</h3>
+                    <div class="price">95 ₽</div>
+                    <p>Сдобное тесто, начинка из печёных яблок</p>
+                </div>
+                <div class="menu-card">
+                    <img src="https://images.unsplash.com/photo-1584727631867-4b2f33c3c1dd?w=400&h=400&fit=crop" alt="Багет" />
+                    <h3>Багет</h3>
+                    <div class="price">150 ₽</div>
+                    <p>Хрустящая корочка, мягкий мякиш</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ГРАФИК РАБОТЫ ===== -->
+    <section id="schedule">
+        <div class="container">
+            <h2 class="section-title">График работы</h2>
+            <p class="section-subtitle">Мы работаем для вас каждый день</p>
+
+            <div class="schedule-box">
+                <div class="day"><span>Понедельник — Пятница</span><span class="time">08:00 – 21:00</span></div>
+                <div class="day"><span>Суббота</span><span class="time">09:00 – 20:00</span></div>
+                <div class="day"><span>Воскресенье</span><span class="time">09:00 – 18:00</span></div>
+                <div class="note">* Вымышленный график, пекарня не существует</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== КОНТАКТЫ ===== -->
+    <section id="contact" style="background: rgba(210, 180, 140, 0.06);">
+        <div class="container">
+            <h2 class="section-title">Свяжитесь с нами</h2>
+            <p class="section-subtitle">Напишите нам, и мы ответим на все вопросы</p>
+
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Контакты</h3>
+                    <p>Мы всегда на связи — пишите, звоните или приезжайте.</p>
+
+                    <div class="contact-item">
+                        <span class="icon">📧</span>
+                        <span>hello@domashniy-hleb.fake</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="icon">📞</span>
+                        <span>+7 (495) 000-00-00</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="icon">📍</span>
+                        <span>Москва, вымышленная ул., д. 1</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="icon">🕒</span>
+                        <span>Ежедневно: 08:00 – 21:00</span>
+                    </div>
+
+                    <div style="margin-top:20px; padding:12px 16px; background:#f0e8e0; border-radius:12px; font-size:14px; color:#5a4a3a;">
+                        ⚠️ Все контакты вымышленные. Реальной пекарни не существует.
+                    </div>
+                </div>
+
+                <form class="contact-form" id="contactForm">
+                    <label for="name">Ваше имя</label>
+                    <input type="text" id="name" placeholder="Анна" required />
+
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="anna@example.com" required />
+
+                    <label for="message">Сообщение</label>
+                    <textarea id="message" placeholder="Напишите нам..." required></textarea>
+
+                    <button type="submit" class="btn btn-primary">Отправить</button>
+                    <p style="text-align:center; font-size:13px; color:#aaa; margin-top:12px;">
+                        * Форма демонстрационная, сообщения никуда не уходят
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ФУТЕР ===== -->
+    <footer>
+        <div class="container">
+            <div class="footer-socials">
+                <a href="#" aria-label="Instagram">📸</a>
+                <a href="#" aria-label="Telegram">📱</a>
+                <a href="#" aria-label="VK">💬</a>
+            </div>
+            <p>
+                &copy; 2026 «Домашний хлеб» — вымышленная пекарня.<br />
+                Сайт создан в демонстрационных целях. Все данные не являются реальными.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // ===== БУРГЕР =====
+        const burger = document.getElementById('burger');
+        const nav = document.getElementById('nav');
+        burger.addEventListener('click', () => nav.classList.toggle('open'));
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => nav.classList.remove('open'));
+        });
+
+        // ===== ФОРМА =====
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('✅ Спасибо! (Демонстрация — сообщение никуда не отправлено)');
+            e.target.reset();
+        });
+
+        // ===== ПЛАВНАЯ ПРОКРУТКА =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+    </script>
+
+</body>
+</html>
